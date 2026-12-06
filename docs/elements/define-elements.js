@@ -135,7 +135,7 @@ class ProjectCard extends HTMLElementHelper {
 	}
 	
 	fetchThumbSite(row) {
-		if (row.get("tags").includes("website") || row.get("url").includes("xorblo-doitus.github.io")) {
+		if (row.get("tags").includes("website") || row.get("url").includes("patou-todog.github.io")) {
 			return ProjectCard.getAboutURL(row, "thumbnail.png");
 		}
 	}
@@ -219,7 +219,7 @@ class ProjectCard extends HTMLElementHelper {
 	static getAboutURL(row, information) {
 		let site = row.get("website") || row.get("url");
 		
-		if (site.includes("xorblo-doitus.github.io/projects") && location.href.includes("://localhost:5500")) {
+		if (site.includes("patou-todog.github.io/projects") && location.href.includes("://localhost:5500")) {
 			site = "http://localhost:5500/"
 		}
 		
@@ -238,9 +238,9 @@ class ProjectCard extends HTMLElementHelper {
 	fetchSourceCode(row) {
 		let sourceCode = row.get("source_code");
 		if (!sourceCode) {
-			if (this.url.includes("xorblo-doitus.github.io")) {
+			if (this.url.includes("patou-todog.github.io")) {
 				const url = new URL(this.url);
-				sourceCode = `https://github.com/xorblo-doitus/${url.pathname.split("/")[1]}/`;
+				sourceCode = `https://github.com/Patou-todoG/${url.pathname.split("/")[1]}/`;
 			} else if (this.url.includes("scratch.mit.edu")) {
 				sourceCode = `${this.url}editor/`;
 			}
